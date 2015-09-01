@@ -1,14 +1,14 @@
-## インストール
+## Install
 プロジェクトごとソリューションに加えるか、ダウンロードもしくはビルドしたDLLをプロジェクトの参照設定に加えてください。
 
 現時点ではNuGetに対応してませんが、将来的にはNuGetに対応させるつもりです。
 
-## 単純なToString
+## Simple ToString
 
-## 特定のプロパティの無視
+## Ignoring property
 
-### 空白もしくはnullの無視
+### Ignore null or whitespace
 
-### 指定したプロパティの無視
+### Ignore specific property
 
 

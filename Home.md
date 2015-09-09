@@ -7,4 +7,4 @@
 - [Introduction](https://github.com/jyuch/ReflectionToStringBuilder/wiki/Introduction) - 一通りの使い方とか
 
 ## Change Log
-- [Change Log](https://github.com/jyuch/ReflectionToStringBuilder/wiki/Change-Log) - 変更箇所とAPIの破壊的変更に対する釈明
+- [Change Log](https://github.com/jyuch/ReflectionToStringBuilder/wiki/Change-Log) - 変更箇所と釈明

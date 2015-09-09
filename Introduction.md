@@ -30,7 +30,7 @@ static void Main(string[] args)
 Hoge{MyProperty=1,MyProperty2=Hoge}
 ```
 
-### Ignoring property
+### Ignoring field
 
 #### Ignore null or whitespace
 nullもしくは`ToString`の結果が空白のプロパティを無視する場合は、`ToStringConfig<T>.IgnoreMode`に`Null`もしくは`NullOrWhiteSpace`を指定します。
@@ -54,7 +54,7 @@ static void Main(string[] args)
 Hoge{MyProperty=1}
 ```
 
-#### Ignore specific property
+#### Ignore specific field
 特定のプロパティを常に無視したい場合は、`ToStringConfig<T>.SetIgnoreProperty`メソッドで無視するプロパティを指定します。
 
 ``` cs

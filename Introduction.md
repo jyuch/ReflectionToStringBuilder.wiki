@@ -11,62 +11,77 @@ class Hoge
 {
     public int MyProperty { get; set; }
     public string MyProperty2 { get; set; }
+    public string MyField1;
 }
 ```
 
 ### Simple ToString
-そのインスタンスの文字列形式を得るだけならば、以下のコードで十分です。
+そのインスタンスのプロパティを含んだ文字列形式を得るだけならば、以下のコードで十分です。
+フィールドを含む場合については後述します。
 
 ``` cs
-static void Main(string[] args)
-{
-    Hoge hoge = new Hoge() { MyProperty = 1, MyProperty2 = "Hoge" };
-    string str = ToStringBuilder.ToString(hoge);
-    Console.WriteLine(str);
-}
+Hoge hoge = new Hoge() { MyProperty = 1, MyProperty2 = "Hoge" };
+hoge.MyField1 = "HogeHoge";
+string str = ToStringBuilder.ToString(hoge);
+Console.WriteLine(str);
 ```
 
 ```
 Hoge{MyProperty=1,MyProperty2=Hoge}
 ```
 
-### Ignoring field
-
-#### Ignore null or whitespace
-nullもしくは`ToString`の結果が空白のフィールドを無視する場合は、`ToStringConfig<T>.IgnoreMode`に`Null`もしくは`NullOrWhiteSpace`を指定します。
+### Output Field
+フィールドを文字列形式に含める場合は`ToStringConfig<T>.OutputTarget`に`Field`もしくは`Both`を指定します。
 
 ``` cs
-static void Main(string[] args)
-{
-    Hoge hoge = new Hoge() { MyProperty = 1, MyProperty2 = null };
+Hoge hoge = new Hoge() { MyProperty = 1, MyProperty2 = "Hoge" };
+hoge.MyField1 = "HogeHoge";
 
-    ToStringConfig<Hoge> conf = new ToStringConfig<Hoge>()
-    {
-        IgnoreMode = IgnorePropertyMode.Null
-    };
+ToStringConfig<Hoge> conf = new ToStringConfig<Hoge>();
+conf.OutputTarget = TargetType.Both;
 
-    string str = ToStringBuilder.ToString(hoge, conf);
-    Console.WriteLine(str);
-}
+string str = ToStringBuilder.ToString(hoge, conf);
+Console.WriteLine(str);
+```
+
+```
+Hoge{MyProperty=1,MyProperty2=Hoge,MyField1=HogeHoge}
+```
+
+### Ignoring Member
+
+#### Ignore null or whitespace
+nullもしくは`ToString`の結果が空白のメンバーを無視する場合は、`ToStringConfig<T>.IgnoreMode`に`Null`もしくは`NullOrWhiteSpace`を指定します。
+
+``` cs
+Hoge hoge = new Hoge() { MyProperty = 1, MyProperty2 = null };
+hoge.MyField1 = "HogeHoge";
+
+ToStringConfig<Hoge> conf = new ToStringConfig<Hoge>();
+conf.IgnoreMode = IgnoreMemberMode.Null;
+
+string str = ToStringBuilder.ToString(hoge, conf);
+Console.WriteLine(str);
 ```
 
 ```
 Hoge{MyProperty=1}
 ```
 
-#### Ignore specific field
-特定のフィールドを常に無視したい場合は、`ToStringConfig<T>.SetIgnoreProperty`メソッドで無視するプロパティを指定します。
+#### Ignore specific member
+特定のメンバーを常に無視したい場合は、`ToStringConfig<T>.SetIgnoreMember`メソッドで無視するメンバーを指定します。
 
 ``` cs
-static void Main(string[] args)
-{
-    Hoge hoge = new Hoge() { MyProperty = 1, MyProperty2 = "Hoge" };
+Hoge hoge = new Hoge() { MyProperty = 1, MyProperty2 = "Hoge" };
+hoge.MyField1 = "HogeHoge";
 
-    ToStringConfig<Hoge> conf = new ToStringConfig<Hoge>();
-    conf.SetIgnoreProperty(it => it.MyProperty);
+ToStringConfig<Hoge> conf = new ToStringConfig<Hoge>();
+conf.SetIgnoreMember(it => it.MyProperty);
 
-    string str = ToStringBuilder.ToString(hoge, conf);
-    Console.WriteLine(str);
-}
+string str = ToStringBuilder.ToString(hoge, conf);
+Console.WriteLine(str);
 ```
 
+```
+Hoge{MyProperty2=Hoge}
+```

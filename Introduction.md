@@ -85,3 +85,31 @@ Console.WriteLine(str);
 ```
 Hoge{MyProperty2=Hoge}
 ```
+
+### Mapping member
+任意のプロパティやフィールドを任意の順番で表示させたい場合、もしくはフィールド名を任意に変更した場合は```ToStringMap<T>```を使用します。
+
+``` cs
+class HogeMap : ToStringMap<Hoge>
+{
+    public HogeMap()
+    {
+        Map(it => it.MyProperty);
+        Map(it => it.MyProperty2).Ignore();
+        Map(it => it.MyField1).Name("Field1");
+    }
+}
+```
+
+``` cs
+Hoge hoge = new Hoge() { MyProperty = 1, MyProperty2 = "Hoge" };
+hoge.MyField1 = "HogeHoge";
+
+HogeMap map = new HogeMap();
+string str = map.ToString(hoge);
+Console.WriteLine(str);
+```
+
+```
+Hoge{MyProperty=1,Field1=HogeHoge}
+```

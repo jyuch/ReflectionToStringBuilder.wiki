@@ -87,7 +87,7 @@ Hoge{MyProperty2=Hoge}
 ```
 
 ### Mapping member
-任意のプロパティやフィールドを任意の順番で表示させたい場合、もしくはフィールド名を任意に変更した場合は```ToStringMap<T>```を使用します。
+任意のプロパティやフィールドを任意の順番で表示させたい場合、もしくはフィールド名を任意に変更したい場合は```ToStringMap<T>```を使用します。
 
 ``` cs
 class HogeMap : ToStringMap<Hoge>

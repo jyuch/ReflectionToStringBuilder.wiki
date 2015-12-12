@@ -113,3 +113,42 @@ Console.WriteLine(str);
 ```
 Hoge{MyProperty=1,Field1=HogeHoge}
 ```
+
+### Expand IEnumerable
+文字列形式中にIEnumerableを展開したい場合は、`ToStringConfig<T>.ExpandIEnumerable`に`true`を指定します。
+
+これはIEnumerable内の各要素に対して`ToString`を発行しているだけです。
+
+``` cs
+class IncludingIEnumerable
+{
+    public IEnumerable<DualPropertyClass2> Property1 { get; set; }
+}
+```
+
+``` cs
+class DualPropertyClass2 : DualPropertyClass
+{
+    public override string ToString()
+    {
+        return ToStringBuilder.ToString(this);
+    }
+}
+```
+
+``` cs
+DualPropertyClass2 e1 = new DualPropertyClass2() { Property1 = "Property11", Property2 = "Property12" };
+DualPropertyClass2 e2 = new DualPropertyClass2() { Property1 = "Property21", Property2 = "Property22" };
+IncludingIEnumerable source = new IncludingIEnumerable()
+{
+    Property1 = new DualPropertyClass2[] { e1, e2 }
+};
+
+ToStringConfig<IncludingIEnumerable> config = new ToStringConfig<IncludingIEnumerable>() { ExpandIEnumerable = true };
+string str = ToStringBuilder.ToString(source, config);
+Console.WriteLine(str);
+```
+
+```
+IncludingIEnumerable{Property1=[DualPropertyClass2{Property1=Property11,Property2=Property12},DualPropertyClass2{Property1=Property21,Property2=Property22}]}
+```

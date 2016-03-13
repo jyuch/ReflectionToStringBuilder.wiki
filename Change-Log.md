@@ -1,3 +1,8 @@
+## 1.4
+- 2016/3/13
+- 厳密な名前でアセンブリに署名するように変更
+- CLS（Common Language Specification）に準拠
+
 ## 1.3
 - 2015/12/12
 - IEnumerableを展開できるオプションを追加

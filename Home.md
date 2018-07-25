@@ -4,7 +4,7 @@
 もう少し詳しく言うと、オブジェクトの読み取り可能でインデックス付きでないプロパティもしくはフィールドを片っ端から`ToString`してるだけです。
 
 ## Usagi
-- [Introduction](https://github.com/jyuch/ReflectionToStringBuilder/wiki/Introduction) - 一通りの使い方とか
+- [Introduction](https://github.com/jyuch/ReflectionToStringBuilder/wiki/Introduction) - 使い方
 
 ## Change Log
-- [Change Log](https://github.com/jyuch/ReflectionToStringBuilder/wiki/Change-Log) - 変更箇所と釈明
+- [Change Log](https://github.com/jyuch/ReflectionToStringBuilder/wiki/Change-Log) - 変更箇所
